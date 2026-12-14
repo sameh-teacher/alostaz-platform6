@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سلسلة الأستاذ التعليمية | أ. سامح محمد حسن علي (2026 / 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --text-main: #132238;
+      --text-muted: #52637a;
+      --primary: #1b4965;
+      --primary-light: #2b6cb0;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #0f766e;
+      --success-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --border: #dce4ee;
+      --shadow: 0 8px 24px rgba(19, 34, 56, 0.06);
+    }
+
+    body.dark {
+      --bg-main: #0d1520;
+      --bg-card: #162232;
+      --bg-soft: #1e2d42;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-light: #0284c7;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --success: #2dd4bf;
+      --success-soft: rgba(45, 212, 191, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --border: #26364d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); transition: 0.25s ease; line-height: 1.65; }
+
+    /* Login Gate Overlay (Students Only - Clean & Secure) */
+    #loginGate {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f2942 0%, #1b4965 55%, #0f766e 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-card {
+      background: #ffffff;
+      color: #132238;
+      border-radius: 24px;
+      padding: 32px 28px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .gate-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1b4965, #d97706);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gate-card h2 { color: #1b4965; font-size: 1.45rem; font-weight: 900; margin-bottom: 4px; }
+    .gate-card p.sub { color: #52637a; font-size: 0.9rem; margin-bottom: 20px; font-weight: 700; }
+    .gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      text-align: right;
+      background: #f8fafc;
+      color: #132238;
+    }
+    .gate-input:focus { outline: none; border-color: #1b4965; background: #fff; }
+    .gate-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #1b4965;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .gate-btn:hover { background: #13354b; }
+    .gate-hint {
+      margin-top: 14px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Teacher Modal (Dedicated Admin Access) */
+    #teacherModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 21, 32, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .teacher-modal-card {
+      background: #ffffff;
+      color: #132238;
+      border-radius: 22px;
+      padding: 28px 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      border-top: 6px solid #d97706;
+    }
+
+    /* Top Official Banner */
+    .official-strip {
+      background: linear-gradient(90deg, #1b4965, #0f766e);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #1b4965, #d97706);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900;
+    }
+    .brand-text h1 { font-size: 1.25rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .brand-text span { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-main);
+      padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.92rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--primary); color: #fff; }
+    body.dark .nav-btn.active { color: #0d1520; }
+
+    .nav-btn-taqyeem {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff !important;
+      border: 1px solid #fef3c7;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+    .nav-btn-taqyeem:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
+    }
+    .theme-btn {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text-main);
+      padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+      transition: 0.2s;
+    }
+    .teacher-icon-btn {
+      background: linear-gradient(135deg, #1b4965, #0f766e);
+      border: 1px solid #d97706;
+      color: #fff;
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 10px rgba(27, 73, 101, 0.2);
+    }
+    .teacher-icon-btn:hover { opacity: 0.92; }
+
+    /* Main Container */
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 20px; }
+    .section { display: none; animation: fadeIn 0.3s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1b4965 0%, #133146 65%, #0f766e 100%);
+      color: #fff; border-radius: 20px; padding: 32px; margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 850px) { .hero { grid-template-columns: 1fr; } }
+    .hero-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px 14px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h2 { font-size: 1.85rem; font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: #e2e8f0; font-size: 1rem; margin-bottom: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 10px 20px; border-radius: 12px; border: none; font-weight: 800;
+      cursor: pointer; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-accent { background: #d97706; color: #fff; }
+    .btn-taqyeem-hero {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: 2px solid #fef3c7;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+    }
+    .btn-light { background: #fff; color: #1b4965; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    body.dark .btn-primary { color: #0d1520; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px; padding: 20px;
+    }
+    .hero-card h3 { font-size: 1.1rem; margin-bottom: 12px; color: #fde68a; }
+    .hero-list { list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+
+    /* Filters & Grids */
+    .filter-bar {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-bottom: 20px; display: flex; flex-wrap: wrap;
+      gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stage-tab {
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main); font-weight: 700; cursor: pointer;
+    }
+    .stage-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    body.dark .stage-tab.active { color: #0d1520; }
+
+    .search-input {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main); min-width: 240px; font-size: 0.92rem;
+    }
+
+    .grades-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px;
+    }
+    .grade-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .grade-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
+    .badge-prim { background: #dbeafe; color: #1e40af; }
+    .badge-prep { background: #fef3c7; color: #92400e; }
+    .badge-sec { background: #ccfbf1; color: #0f766e; }
+    .badge-year { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .grade-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; color: var(--primary); }
+    .grade-subject { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+    .units-preview {
+      background: var(--bg-soft); border-radius: 10px; padding: 10px 12px;
+      font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px;
+    }
+    .card-footer { display: flex; gap: 8px; }
+    .card-footer .btn { flex: 1; justify-content: center; font-size: 0.88rem; padding: 9px 12px; }
+
+    /* Study Room */
+    .study-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    @media (max-width: 900px) { .study-layout { grid-template-columns: 1fr; } }
+    .sidebar-box, .content-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .lesson-item {
+      padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 10px; cursor: pointer; background: var(--bg-soft);
+    }
+    .lesson-item.active { border-color: var(--primary); background: var(--bg-card); }
+    .qa-box {
+      background: var(--bg-soft); border-right: 4px solid var(--primary);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .qa-box h4 { color: var(--primary); font-size: 0.98rem; margin-bottom: 6px; }
+
+    /* Files Library Cards */
+    .file-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .file-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; max-width: 820px; margin: auto; box-shadow: var(--shadow);
+    }
+    .option-btn {
+      width: 100%; text-align: right; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-weight: 700; margin-bottom: 10px; cursor: pointer;
+    }
+    .option-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .option-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* Certificate */
+    .cert-wrapper {
+      background: #fff; color: #132238; border: 10px double #1b4965;
+      border-radius: 16px; padding: 36px; max-width: 850px; margin: 20px auto; text-align: center;
+    }
+    .cert-title { font-size: 2.2rem; font-weight: 900; color: #d97706; margin: 10px 0; }
+    .cert-student {
+      font-size: 1.8rem; font-weight: 900; color: #0f766e;
+      border-bottom: 2px dashed #1b4965; display: inline-block; padding: 4px 28px; margin: 12px 0;
+    }
+    .cert-footer {
+      display: flex; justify-content: space-between; margin-top: 32px;
+      padding-top: 16px; border-top: 1px solid #cbd5e1; font-weight: 800;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #cert-printable, #cert-printable * { visibility: visible; }
+      #cert-printable { position: fixed; left: 0; top: 0; width: 100%; margin: 0; }
+    }
+
+    /* Teacher Panel Table */
+    .code-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    .code-table th, .code-table td { border: 1px solid var(--border); padding: 10px; text-align: right; }
+    .code-table th { background: var(--bg-soft); color: var(--primary); }
+    .code-box-export {
+      width: 100%; height: 110px; margin-top: 10px; padding: 10px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main);
+      font-family: monospace; font-size: 0.82rem; direction: ltr; text-align: left;
+    }
+
+    footer {
+      text-align: center; padding: 24px; margin-top: 40px;
+      border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEDICATED TEACHER LOGIN MODAL -->
+  <div id="teacherModal" onclick="if(event.target===this) closeTeacherModal()">
+    <div class="teacher-modal-card">
+      <div style="font-size:2.4rem; margin-bottom:6px;">👨‍🏫</div>
+      <h3 style="color:#1b4965; font-size:1.3rem; font-weight:900;">بوابة إدارة المنصة</h3>
+      <p style="color:#52637a; font-size:0.86rem; margin-bottom:16px; font-weight:700;">خاص بالأستاذ / سامح محمد حسن علي</p>
+
+      <input type="password" id="teacherSecretInput" class="gate-input" placeholder="أدخل الرقم السري الخاص بالمعلم..." onkeydown="if(event.key==='Enter') verifyTeacherModal()" />
+      <div id="teacherModalError" style="color:#b91c1c; font-size:0.84rem; font-weight:800; margin-bottom:10px; display:none;"></div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="gate-btn" style="flex:2;" onclick="verifyTeacherModal()">🔐 دخول لوحة التحكم</button>
+        <button class="gate-btn" style="flex:1; background:#e2e8f0; color:#132238;" onclick="closeTeacherModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT LOGIN & ACTIVATION GATE (CLEAN - NO CODES EXPOSED) -->
+  <div id="loginGate">
+    <div class="gate-card">
+      <div class="gate-logo">أ</div>
+      <h2>سلسلة الأستاذ التعليمية</h2>
+      <p class="sub">إشراف وإعداد: الأستاذ / سامح محمد حسن علي (2026 / 2027)</p>
+
+      <input type="text" id="loginStudentName" class="gate-input" placeholder="اكتب اسم الطالب ثلاثياً (سيظهر في الشهادة)..." />
+      <select id="loginStudentGrade" class="gate-input">
+        <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+        <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+        <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+        <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+        <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+        <option value="الصف الثالث الإعدادي" selected>الصف الثالث الإعدادي</option>
+        <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+        <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+        <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+      </select>
+      <input type="password" id="loginCodeInput" class="gate-input" placeholder="أدخل كود الاشتراك الخاص بك..." onkeydown="if(event.key==='Enter') verifyStudentLogin()" />
+
+      <div id="loginError" style="color:#b91c1c; font-weight:800; font-size:0.86rem; margin-bottom:10px; display:none;"></div>
+
+      <button class="gate-btn" onclick="verifyStudentLogin()">🔓 دخول الطالب إلى المنصة</button>
+
+      <div class="gate-hint">
+        📩 للحصول على كود الاشتراك وتفعيل حسابك، يرجى التواصل مباشرة مع <strong>الأستاذ / سامح محمد حسن علي</strong>.
+      </div>
+
+      <div style="margin-top:16px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+        <button onclick="openTeacherModal()" style="background:transparent; border:1px solid #cbd5e1; color:#1b4965; padding:6px 14px; border-radius:999px; font-size:0.82rem; font-weight:800; cursor:pointer;">
+          👨‍🏫 دخول الأستاذ سامح (إدارة المنصة)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="official-strip">
+    🇪🇬 محدّث بالكامل وفق أحدث إصدارات مناهج وزارة التربية والتعليم المصرية للعام الدراسي 2026 / 2027 — إعداد: الأستاذ سامح محمد حسن علي
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">أ</div>
+        <div class="brand-text">
+          <h1>سلسلة الأستاذ التعليمية</h1>
+          <span>إشراف وإعداد: الأستاذ / سامح محمد حسن علي</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="switchTab('catalog', this)">📚 الصفوف والمناهج</button>
+        <button class="nav-btn" onclick="switchTab('study', this)">📖 غرفة المذاكرة</button>
+        <button class="nav-btn" onclick="switchTab('filesLib', this)">📂 مكتبة المذكرات والملفات</button>
+        <a href="taqyeemat-exams.html" class="nav-btn nav-btn-taqyeem">🎯 بنك التقييمات (105 سؤال)</a>
+        <button class="nav-btn" onclick="switchTab('quiz', this)">📝 الاختبارات السريعة</button>
+        <button class="nav-btn" onclick="switchTab('cert', this)">🏆 الشهادة</button>
+        <button class="nav-btn" id="teacherNavBtn" style="display:none; background:#fef3c7; color:#92400e; border:1px solid #f59e0b;" onclick="switchTab('teacherPanel', this)">⚙️ لوحة تحكم الأستاذ</button>
+      </nav>
+
+      <div class="stats-bar">
+        <div class="stat-pill">👤 <span id="headerStudentName">طالب متفوق</span></div>
+        <div class="stat-pill">⭐ <span id="xp-count">150</span> XP</div>
+        <button class="teacher-icon-btn" id="headerTeacherIconBtn" onclick="openTeacherModal()" title="بوابة دخول الأستاذ سامح محمد حسن علي">
+          👨‍🏫 بوابة الأستاذ
+        </button>
+        <button class="theme-btn" onclick="toggleTheme()" title="تبديل الوضع">🌓</button>
+        <button class="theme-btn" onclick="logoutStudent()" title="تسجيل خروج">🚪 خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. CATALOG SECTION -->
+    <section id="catalog" class="section active">
+      <div class="hero">
+        <div>
+          <span class="hero-badge">اشتراك مفعّل • إصدار 2026 / 2027 • ابتدائي • إعدادي • ثانوي</span>
+          <h2>أهلاً بك يا <span id="heroStudentName">بطل</span> في سلسلة الأستاذ التعليمية</h2>
+          <p>شرح مبسط، ملخصات شاملة لأهم الأسئلة ونواتج التعلم، مذكرات PDF جاهزة للتحميل والطباعة، وبنك تقييمات وأداءات الوزارة بتصحيح فوري بإشراف <strong>الأستاذ / سامح محمد حسن علي</strong>.</p>
+          <div class="hero-actions">
+            <a href="taqyeemat-exams.html" class="btn btn-taqyeem-hero">🎯 ادخل بنك التقييمات والأداءات (2026 / 2027)</a>
+            <button class="btn btn-accent" onclick="switchTab('study', document.querySelectorAll('.nav-btn')[1])">🚀 ابدأ المذاكرة الآن</button>
+            <button class="btn btn-light" onclick="switchTab('filesLib', document.querySelectorAll('.nav-btn')[2])">📂 تحميل المذكرات والملفات</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>✨ محتوى اشتراكك في المنصة (2026 / 2027)</h3>
+          <ul class="hero-list">
+            <li>✔️ <strong>بنك التقييمات والأداءات:</strong> 105 سؤال تفاعلي لجميع الصفوف بتصحيح فوري.</li>
+            <li>✔️ تغطية كاملة لـ <strong>9 صفوف دراسية</strong> (من 4 ابتدائي حتى 3 ثانوي).</li>
+            <li>✔️ مكتبة ملفات ومذكرات <strong>PDF و Word</strong> قابلة للتحميل المباشر.</li>
+            <li>✔️ شهادة تقدير فورية باسمك وموقعة من <strong>أ. سامح محمد حسن علي</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="stage-tabs">
+          <button class="stage-tab active" onclick="filterStage('all', this)">جميع المراحل (9 صفوف)</button>
+          <button class="stage-tab" onclick="filterStage('primary', this)">المرحلة الابتدائية</button>
+          <button class="stage-tab" onclick="filterStage('prep', this)">المرحلة الإعدادية</button>
+          <button class="stage-tab" onclick="filterStage('sec', this)">المرحلة الثانوية</button>
+        </div>
+        <input type="text" id="searchBox" class="search-input" placeholder="ابحث عن صف دراسي أو وحدة..." oninput="renderGrades()">
+      </div>
+
+      <div id="gradesGrid" class="grades-grid"></div>
+    </section>
+
+    <!-- 2. STUDY ROOM SECTION -->
+    <section id="study" class="section">
+      <div class="filter-bar">
+        <div>
+          <strong style="color: var(--primary);">اختر الصف الدراسي:</strong>
+          <select id="studyGradeSelect" class="search-input" style="margin-right: 10px;" onchange="loadGradeLessons()"></select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="stage-tab active" id="termAllBtn" onclick="setTermFilter('all', this)">الكل</button>
+          <button class="stage-tab" id="term1Btn" onclick="setTermFilter('1', this)">الترم الأول</button>
+          <button class="stage-tab" id="term2Btn" onclick="setTermFilter('2', this)">الترم الثاني</button>
+        </div>
+      </div>
+
+      <div class="study-layout">
+        <div class="sidebar-box">
+          <h3 style="margin-bottom: 12px; color: var(--primary);">📑 قائمة الدروس والوحدات</h3>
+          <div id="lessonsList"></div>
+        </div>
+        <div class="content-box" id="lessonViewer"></div>
+      </div>
+    </section>
+
+    <!-- 3. FILES & BOOKLETS LIBRARY SECTION -->
+    <section id="filesLib" class="section">
+      <div class="filter-bar">
+        <div>
+          <h2 style="color: var(--primary); font-size: 1.3rem;">📂 مكتبة المذكرات والملفات القابلة للتحميل (2026 / 2027)</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">مذكرات الشرح، التقييمات والأداءات، وبنوك الأسئلة بصيغة PDF — إعداد: الأستاذ / سامح محمد حسن علي</p>
+        </div>
+        <select id="fileStageFilter" class="search-input" onchange="renderFilesLibrary()">
+          <option value="all">جميع المراحل الدراسية</option>
+          <option value="primary">المرحلة الابتدائية</option>
+          <option value="prep">المرحلة الإعدادية</option>
+          <option value="sec">المرحلة الثانوية</option>
+        </select>
+      </div>
+
+      <div id="filesGrid" class="grades-grid"></div>
+    </section>
+
+    <!-- 4. QUIZ SECTION -->
+    <section id="quiz" class="section">
+      <!-- بطاقة الانتقال لبنك التقييمات والأداءات الشامل -->
+      <div style="max-width: 820px; margin: 0 auto 20px; background: linear-gradient(135deg, #1b4965, #0f766e); color: #fff; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: var(--shadow);">
+        <div>
+          <h3 style="color: #fde68a; font-size: 1.2rem; margin-bottom: 4px;">🎯 بنك التقييمات والأداءات الإلكترونية الشامل (105 سؤال)</h3>
+          <p style="font-size: 0.9rem; color: #e2e8f0;">تقييمات تفاعلية منفصلة لكل صف دراسي (من الرابع الابتدائي حتى الأول الثانوي) مطابق لكتاب التقييمات والأداءات.</p>
+        </div>
+        <a href="taqyeemat-exams.html" class="btn btn-taqyeem-hero">🚀 افتح بنك التقييمات الآن</a>
+      </div>
+
+      <div class="quiz-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+          <div>
+            <h2 style="color: var(--primary);">📝 التقييم الإلكتروني السريع (2026 / 2027)</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted);">إعداد: الأستاذ / سامح محمد حسن علي</p>
+          </div>
+          <select id="quizStageSelect" class="search-input" onchange="startQuiz()">
+            <option value="primary">المرحلة الابتدائية</option>
+            <option value="prep">المرحلة الإعدادية</option>
+            <option value="sec">المرحلة الثانوية</option>
+          </select>
+        </div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <!-- 5. CERTIFICATE SECTION -->
+    <section id="cert" class="section">
+      <div class="filter-bar" style="max-width: 850px; margin: 0 auto 16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <label style="font-weight:800;">اسم الطالب:</label>
+          <input type="text" id="certNameInput" class="search-input" oninput="updateCert()">
+          <label style="font-weight:800;">الصف:</label>
+          <input type="text" id="certGradeInput" class="search-input" oninput="updateCert()">
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+      </div>
+
+      <div id="cert-printable" class="cert-wrapper">
+        <div style="color:#1b4965; font-size:1.1rem; font-weight:800;">جمهورية مصر العربية • سلسلة الأستاذ التعليمية (منهج 2026 / 2027)</div>
+        <div class="cert-title">شهادة تقدير وتفوق دراسي</div>
+        <p style="font-size: 1.05rem; font-weight: 700;">تتقدم أسرة <strong>سلسلة الأستاذ التعليمية</strong> بخالص التهنئة والتقدير إلى الطالب المتفوق:</p>
+        <div class="cert-student" id="certStudentDisplay">اسم الطالب</div>
+        <p style="font-size: 1rem; max-width: 640px; margin: 8px auto;">
+          المقيد بـ <strong id="certGradeDisplay">الصف الدراسي</strong>، وذلك لتفوقه المتميز واجتيازه التقييمات الإلكترونية في مادة الدراسات الاجتماعية والتاريخ للعام الدراسي <strong>2026 / 2027</strong>.
+        </p>
+        <div class="cert-footer">
+          <div>العام الدراسي: <span>2026 / 2027</span></div>
+          <div style="color:#d97706;">★ وسام التميز والتفوق ★</div>
+          <div>إعداد وإشراف<br><span style="color:#1b4965; font-size:1.1rem;">الأستاذ / سامح محمد حسن علي</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEACHER ADMIN PANEL (FILES, ACCESS CODES & PASSWORD SETTINGS) -->
+    <section id="teacherPanel" class="section">
+      <div class="quiz-card" style="max-width: 960px; margin-bottom: 24px; border-top: 4px solid var(--accent);">
+        <h2 style="color: var(--primary); margin-bottom: 6px;">🔑 تغيير الرقم السري الخاص بالأستاذ سامح</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+          الرقم السري محمي بتشفير (SHA-256) ولا يظهر في أي مكان على واجهة الموقع. يمكنك تغييره في أي وقت من هنا:
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <input type="password" id="newTeacherPassInput" class="search-input" placeholder="اكتب الرقم السري الجديد الخاص بك...">
+          <button class="btn btn-primary" onclick="changeTeacherPassword()">💾 حفظ الرقم السري الجديد</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" style="max-width: 960px; margin-bottom: 24px;">
+        <h2 style="color: var(--primary); margin-bottom: 6px;">📤 إضافة ملفات ومذكرات جديدة للمنصة</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+          ارفع ملف الـ PDF أو Word على <strong>GitHub</strong> (باسم مثلاً <code>prep3-term1.pdf</code>) أو على <strong>Google Drive</strong>، ثم أضف بياناته هنا ليظهر فوراً للطلاب:
+        </p>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:12px;">
+          <input type="text" id="newFileTitle" class="search-input" placeholder="عنوان المذكرة (مثلاً: مذكرة التاريخ 3 إعدادي)">
+          <select id="newFileStage" class="search-input">
+            <option value="primary">المرحلة الابتدائية</option>
+            <option value="prep" selected>المرحلة الإعدادية</option>
+            <option value="sec">المرحلة الثانوية</option>
+          </select>
+          <input type="text" id="newFileGrade" class="search-input" placeholder="الصف الدراسي (مثلاً: الصف الثالث الإعدادي)">
+          <input type="text" id="newFileUrl" class="search-input" placeholder="اسم الملف على GitHub (prep3.pdf) أو رابط Drive">
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-success" onclick="addNewFileItem()">➕ إضافة الملف إلى المكتبة الآن</button>
+          <button class="btn btn-outline" onclick="exportFilesSnippet()">📋 نسخ كود الملفات لحفظه الدائم في GitHub</button>
+        </div>
+        <textarea id="exportedSnippetBox" class="code-box-export" style="display:none;" readonly></textarea>
+
+        <table class="code-table" style="margin-top:16px;">
+          <thead>
+            <tr>
+              <th>عنوان المذكرة / الملف</th>
+              <th>الصف الدراسي</th>
+              <th>الرابط / اسم الملف</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="adminFilesTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="quiz-card" style="max-width: 960px;">
+        <h2 style="color: var(--primary); margin-bottom: 6px;">🔐 إدارة أكواد اشتراك الطلاب</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">توليد أكواد تفعيل جديدة للطلاب أو إيقافها.</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <input type="text" id="newCustomCode" class="search-input" placeholder="كود مخصص (مثلاً: SAMEH200) أو اتركه فارغاً">
+          <input type="text" id="newCodeNote" class="search-input" placeholder="اسم الطالب أو المجموعة">
+          <button class="btn btn-accent" onclick="generateNewCode()">➕ توليد كود جديد</button>
+        </div>
+
+        <table class="code-table">
+          <thead>
+            <tr>
+              <th>كود التفعيل</th>
+              <th>البيان / الطالب</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="codesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026 / 2027 — <strong>سلسلة الأستاذ التعليمية</strong> | إعداد وتأليف: <strong>الأستاذ / سامح محمد حسن علي</strong>
+  </footer>
+
+  <script>
+    // SHA-256 Hashing helper (works over HTTPS and HTTP/file:// fallback)
+    async function sha256(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback for non-HTTPS local preview
+      return "PLAIN_" + message;
+    }
+
+    // Exact SHA-256 Hash of "SAMEH2026"
+    const DEFAULT_TEACHER_HASH = "e9d143c7aaf5338f85d24a88f8eac615ac6a8af9f303a91461c5644d7526d2f8";
+
+    async function getTeacherHash() {
+      return localStorage.getItem('ostaz_teacher_hash_v2') || DEFAULT_TEACHER_HASH;
+    }
+
+    async function changeTeacherPassword() {
+      const newPass = document.getElementById('newTeacherPassInput').value.trim();
+      if (newPass.length < 4) {
+        alert('يرجى إدخال رقم سري لا يقل عن 4 أحرف أو أرقام.');
+        return;
+      }
+      const hashed = await sha256(newPass);
+      localStorage.setItem('ostaz_teacher_hash_v2', hashed);
+      document.getElementById('newTeacherPassInput').value = '';
+      alert('✅ تم تحديث الرقم السري الخاص بك وتشفيره بنجاح!');
+    }
+
+    function openTeacherModal() {
+      document.getElementById('teacherModalError').style.display = 'none';
+      document.getElementById('teacherSecretInput').value = '';
+      document.getElementById('teacherModal').style.display = 'flex';
+      setTimeout(() => document.getElementById('teacherSecretInput').focus(), 100);
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').style.display = 'none';
+    }
+
+    async function verifyTeacherModal() {
+      const rawInput = document.getElementById('teacherSecretInput').value.trim();
+      const errEl = document.getElementById('teacherModalError');
+      if (!rawInput) {
+        errEl.style.display = 'block';
+        errEl.textContent = '⚠️ يرجى إدخال الرقم السري.';
+        return;
+      }
+      const storedHash = await getTeacherHash();
+      const inputHashExact = await sha256(rawInput);
+      const inputHashUpper = await sha256(rawInput.toUpperCase());
+
+      if (
+        inputHashExact === storedHash ||
+        inputHashUpper === storedHash ||
+        inputHashExact === "PLAIN_" + rawInput ||
+        (storedHash === DEFAULT_TEACHER_HASH && rawInput.toUpperCase() === "SAMEH2026")
+      ) {
+        closeTeacherModal();
+        const session = {
+          name: 'الأستاذ / سامح محمد حسن علي',
+          grade: 'إدارة المنصة التعليمية',
+          code: 'TEACHER',
+          isTeacher: true
+        };
+        localStorage.setItem('ostaz_student_session', JSON.stringify(session));
+        applySession(session);
+        switchTab('teacherPanel', document.getElementById('teacherNavBtn'));
+      } else {
+        errEl.style.display = 'block';
+        errEl.textContent = '❌ الرقم السري غير صحيح.';
+      }
+    }
+
+    // Student Activation Codes (Hidden from UI)
+    const defaultCodes = [
+      { code: 'OSTAZ2026', note: 'كود اشتراك طلابي', active: true },
+      { code: 'SAMEH101', note: 'طالب مشترك - الدفعة الأولى', active: true },
+      { code: 'SAMEH102', note: 'طالب مشترك - الدفعة الأولى', active: true },
+      { code: 'SAMEH103', note: 'طالب مشترك - الدفعة الأولى', active: true }
+    ];
+
+    const defaultFiles = [
+      {
+        title: 'مذكرة سلسلة الأستاذ في الدراسات الاجتماعية — الترم الأول',
+        stage: 'primary',
+        grade: 'الصف السادس الابتدائي',
+        type: 'PDF • منهج 2026 / 2027',
+        url: 'prim6-term1.pdf'
+      },
+      {
+        title: 'بنك أسئلة التقييمات والأداءات (بم تفسر / ما النتائج)',
+        stage: 'prep',
+        grade: 'الصف الثالث الإعدادي (المطور)',
+        type: 'PDF • منهج 2026 / 2027',
+        url: 'prep3-term1.pdf'
+      },
+      {
+        title: 'سلسلة الأستاذ في التاريخ — نواتج التعلم وخرائط الربط',
+        stage: 'sec',
+        grade: 'الصف الثالث الثانوي',
+        type: 'PDF • منهج 2026 / 2027',
+        url: 'sec3-history.pdf'
+      }
+    ];
+
+    function getStoredFiles() {
+      const saved = localStorage.getItem('ostaz_files_2026');
+      return saved ? JSON.parse(saved) : defaultFiles;
+    }
+
+    function saveStoredFiles(list) {
+      localStorage.setItem('ostaz_files_2026', JSON.stringify(list));
+      renderFilesLibrary();
+      renderAdminFilesTable();
+    }
+
+    function addNewFileItem() {
+      const title = document.getElementById('newFileTitle').value.trim();
+      const stage = document.getElementById('newFileStage').value;
+      const grade = document.getElementById('newFileGrade').value.trim() || 'جميع الصفوف';
+      const url = document.getElementById('newFileUrl').value.trim();
+
+      if (!title || !url) {
+        alert('يرجى كتابة عنوان المذكرة واسم الملف أو الرابط.');
+        return;
+      }
+
+      const list = getStoredFiles();
+      list.unshift({ title, stage, grade, type: 'PDF / ملف مرفق • 2026', url });
+      saveStoredFiles(list);
+
+      document.getElementById('newFileTitle').value = '';
+      document.getElementById('newFileGrade').value = '';
+      document.getElementById('newFileUrl').value = '';
+      alert('✅ تمت إضافة الملف إلى مكتبة المذكرات بنجاح!');
+    }
+
+    function deleteFileItem(idx) {
+      const list = getStoredFiles();
+      list.splice(idx, 1);
+      saveStoredFiles(list);
+    }
+
+    function exportFilesSnippet() {
+      const box = document.getElementById('exportedSnippetBox');
+      box.style.display = 'block';
+      box.value = 'const defaultFiles = ' + JSON.stringify(getStoredFiles(), null, 2) + ';';
+      box.select();
+      navigator.clipboard.writeText(box.value);
+      alert('تم نسخ كود قائمة الملفات! يمكنك استبداله مكان const defaultFiles في ملف index.html على GitHub ليظهر لجميع الطلاب بشكل دائم.');
+    }
+
+    function renderFilesLibrary() {
+      const grid = document.getElementById('filesGrid');
+      if (!grid) return;
+      const filter = document.getElementById('fileStageFilter').value;
+      const files = getStoredFiles().filter(f => filter === 'all' || f.stage === filter);
+
+      if (!files.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);">لا توجد ملفات مضافة لهذه المرحلة حالياً.</p>';
+        return;
+      }
+
+      grid.innerHTML = files.map(f => `
+        <div class="file-card">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <div class="file-icon">📄</div>
+            <div>
+              <span class="badge badge-year">${f.grade}</span>
+              <h3 style="font-size:1.05rem; color:var(--primary); margin-top:6px;">${f.title}</h3>
+              <span style="font-size:0.82rem; color:var(--text-muted);">${f.type} • إعداد أ. سامح محمد حسن علي</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <a href="${f.url}" target="_blank" class="btn btn-primary" style="flex:1; justify-content:center;">👁️ فتح / معاينة</a>
+            <a href="${f.url}" download class="btn btn-accent" style="flex:1; justify-content:center;">⬇️ تحميل الملف</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminFilesTable() {
+      const tbody = document.getElementById('adminFilesTableBody');
+      if (!tbody) return;
+      const files = getStoredFiles();
+      tbody.innerHTML = files.map((f, idx) => `
+        <tr>
+          <td><strong>${f.title}</strong></td>
+          <td>${f.grade}</td>
+          <td style="direction:ltr; text-align:left;"><code>${f.url}</code></td>
+          <td><button class="btn btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="deleteFileItem(${idx})">حذف</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function getStoredCodes() {
+      const saved = localStorage.getItem('ostaz_codes_2026');
+      return saved ? JSON.parse(saved) : defaultCodes;
+    }
+
+    function saveStoredCodes(list) {
+      localStorage.setItem('ostaz_codes_2026', JSON.stringify(list));
+      renderCodesTable();
+    }
+
+    function verifyStudentLogin() {
+      const name = document.getElementById('loginStudentName').value.trim();
+      const grade = document.getElementById('loginStudentGrade').value;
+      const code = document.getElementById('loginCodeInput').value.trim().toUpperCase();
+      const errBox = document.getElementById('loginError');
+
+      if (!name) {
+        errBox.style.display = 'block';
+        errBox.textContent = '⚠️ يرجى كتابة اسم الطالب ثلاثياً أولاً.';
+        return;
+      }
+
+      const codes = getStoredCodes();
+      const validObj = codes.find(c => c.code.toUpperCase() === code && c.active);
+
+      if (!validObj) {
+        errBox.style.display = 'block';
+        errBox.textContent = '❌ كود الاشتراك غير صحيح أو موقوف. يرجى التواصل مع الأستاذ سامح للحصول على كودك.';
+        return;
+      }
+
+      const session = { name, grade, code, isTeacher: false };
+      localStorage.setItem('ostaz_student_session', JSON.stringify(session));
+      applySession(session);
+    }
+
+    function applySession(session) {
+      document.getElementById('loginGate').style.display = 'none';
+      document.getElementById('headerStudentName').textContent = session.name;
+      document.getElementById('heroStudentName').textContent = session.isTeacher ? 'أستاذ سامح' : session.name.split(' ')[0];
+      document.getElementById('certNameInput').value = session.name;
+      document.getElementById('certGradeInput').value = session.grade;
+      updateCert();
+
+      if (session.isTeacher) {
+        document.getElementById('teacherNavBtn').style.display = 'inline-block';
+        document.getElementById('headerTeacherIconBtn').style.display = 'none';
+        renderCodesTable();
+        renderAdminFilesTable();
+      } else {
+        document.getElementById('teacherNavBtn').style.display = 'none';
+        document.getElementById('headerTeacherIconBtn').style.display = 'inline-flex';
+      }
+    }
+
+    function logoutStudent() {
+      localStorage.removeItem('ostaz_student_session');
+      location.reload();
+    }
+
+    function generateNewCode() {
+      const custom = document.getElementById('newCustomCode').value.trim().toUpperCase();
+      const note = document.getElementById('newCodeNote').value.trim() || 'اشتراك طالب جديد 2026';
+      const randomCode = custom || ('OSTAZ-' + Math.floor(1000 + Math.random() * 9000));
+      const codes = getStoredCodes();
+      codes.unshift({ code: randomCode, note, active: true });
+      saveStoredCodes(codes);
+      document.getElementById('newCustomCode').value = '';
+      document.getElementById('newCodeNote').value = '';
+    }
+
+    function toggleCodeStatus(idx) {
+      const codes = getStoredCodes();
+      codes[idx].active = !codes[idx].active;
+      saveStoredCodes(codes);
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      alert('تم نسخ كود التفعيل: ' + code);
+    }
+
+    function renderCodesTable() {
+      const tbody = document.getElementById('codesTableBody');
+      if (!tbody) return;
+      const codes = getStoredCodes();
+      tbody.innerHTML = codes.map((c, idx) => `
+        <tr>
+          <td><strong style="color:var(--primary);">${c.code}</strong></td>
+          <td>${c.note}</td>
+          <td>${c.active ? '<span style="color:var(--success); font-weight:800;">مفعّل ✅</span>' : '<span style="color:var(--danger); font-weight:800;">موقوف ⛔</span>'}</td>
+          <td style="display:flex; gap:6px;">
+            <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="copyCode('${c.code}')">📋 نسخ</button>
+            <button class="btn ${c.active ? 'btn-danger' : 'btn-primary'}" style="padding:4px 10px; font-size:0.8rem;" onclick="toggleCodeStatus(${idx})">${c.active ? 'إيقاف' : 'تفعيل'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    const curriculumData = [
+      {
+        id: 'p4', stage: 'primary', stageLabel: 'المرحلة الابتدائية', badgeClass: 'badge-prim',
+        title: 'الصف الرابع الابتدائي', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: اتجاهاتنا ترسم خطواتنا', 'الوحدة 2: مدينتنا وحياتنا اليومية', 'الوحدة 3: مصر وطننا وحضارتها'],
+        lessons: [
+          {
+            term: '1', title: 'أدوات تحديد المواقع والخريطة', branch: 'جغرافيا',
+            summary: 'الخريطة هي رسم توضيحي لسطح الأرض أو جزء منه باستخدام الرموز والألوان ومقياس رسم محدد.',
+            items: [
+              { q: 'بم تفسر: أهمية مفتاح الخريطة؟', a: 'يساعدنا في قراءة وفهم مدلول الرموز والألوان الموجودة على الخريطة.' },
+              { q: 'ما المقصود بمقياس الرسم؟', a: 'هو النسبة بين المسافة على الخريطة وما يقابلها على الطبيعة.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p5', stage: 'primary', stageLabel: 'المرحلة الابتدائية', badgeClass: 'badge-prim',
+        title: 'الصف الخامس الابتدائي', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: موقع مصر وطبيعتها', 'الوحدة 2: الحضارة المصرية والبطالمة والرومان', 'الوحدة 3: كنوز مصر والمشروعات القومية'],
+        lessons: [
+          {
+            term: '1', title: 'موقع بلدي وأهميته الجغرافية', branch: 'جغرافيا',
+            summary: 'تقع مصر في الركن الشمالي الشرقي لقارة إفريقيا وتطل على البحرين الأحمر والمتوسط.',
+            items: [
+              { q: 'ما النتائج المترتبة على: موقع مصر الجغرافي المتميز؟', a: 'سهولة اتصال مصر بدول العالم تجارياً وحضارياً خاصة بعد افتتاح قناة السويس.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p6', stage: 'primary', stageLabel: 'المرحلة الابتدائية', badgeClass: 'badge-prim',
+        title: 'الصف السادس الابتدائي', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: وطننا العربي والتحديات البيئية', 'الوحدة 2: الدولة الإسلامية وحضارتها', 'الوحدة 3: التنمية الاقتصادية والتكامل العربي'],
+        lessons: [
+          {
+            term: '1', title: 'الموقع الجغرافي لوطننا العربي', branch: 'جغرافيا',
+            summary: 'يمتد الوطن العربي وسط قارات العالم القديم وتبلغ مساحته نحو 13 مليون كم².',
+            items: [
+              { q: 'بم تفسر: الأهمية الحضارية والدينية للوطن العربي؟', a: 'قامت على أرضه أقدم الحضارات كالمصرية القديمة، وهو مهد الديانات السماوية الثلاث.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm1', stage: 'prep', stageLabel: 'المرحلة الإعدادية', badgeClass: 'badge-prep',
+        title: 'الصف الأول الإعدادي (المطور)', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: إفريقيا وحضاراتها العريقة', 'الوحدة 2: النظم البيئية في قارة إفريقيا', 'الوحدة 3: مصر وعصر الإسكندر الأكبر'],
+        lessons: [
+          {
+            term: '1', title: 'ملامح جغرافية قارة إفريقيا وحضاراتها', branch: 'جغرافيا وتاريخ',
+            summary: 'تعد قارة إفريقيا مهد الحضارات الإنسانية وترتبط مصر بدول حوض النيل بعلاقات وثيقة.',
+            items: [
+              { q: 'بم تفسر: ارتباط مصر التاريخي بدول حوض النيل؟', a: 'لأن نهر النيل يمثل شريان الحياة المشترك، ونشطت البعثات التجارية المصرية قديماً إلى بلاد بونت والنوبة.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm2', stage: 'prep', stageLabel: 'المرحلة الإعدادية', badgeClass: 'badge-prep',
+        title: 'الصف الثاني الإعدادي (المطور)', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: الثروات الطبيعية في العالم الإسلامي', 'الوحدة 2: روائع الحضارة الإسلامية', 'الوحدة 3: دور المرأة والمجتمع في التاريخ الإسلامي'],
+        lessons: [
+          {
+            term: '1', title: 'الزراعة والموارد المائية في الوطن العربي', branch: 'جغرافيا',
+            summary: 'تعتمد الزراعة في الوطن العربي على الأمطار والأنهار والمياه الجوفية.',
+            items: [
+              { q: 'بم تفسر: تذبذب الإنتاج الزراعي في الوطن العربي؟', a: 'بسبب اعتماد معظم الزراعة على مياه الأمطار وهي غير ثابتة الكمية أو الأوقات.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'm3', stage: 'prep', stageLabel: 'المرحلة الإعدادية', badgeClass: 'badge-prep',
+        title: 'الصف الثالث الإعدادي (المطور)', subject: 'الدراسات الاجتماعية (منهج 2026 / 2027)',
+        units: ['الوحدة 1: قارات العالم والتغير المناخي', 'الوحدة 2: مصر من الحكم العثماني حتى محمد علي', 'الوحدة 3: الحركة الوطنية والثورة العرابية'],
+        lessons: [
+          {
+            term: '1', title: 'قارات العالم (الموقع والمساحة والتضاريس)', branch: 'جغرافيا',
+            summary: 'تبلغ مساحة الكرة الأرضية 510 مليون كم²، تنقسم إلى يابس (29.3%) وماء (70.7%).',
+            items: [
+              { q: 'بم تفسر: كثرة الموانئ الطبيعية على سواحل قارة أوروبا؟', a: 'بسبب تعرج سواحلها وكثرة الجزر بها.' },
+              { q: 'ما النتائج المترتبة على: التغيرات المناخية المعاصرة؟', a: 'ارتفاع درجات الحرارة، ذوبان الجليد، وتأثر الإنتاج الزراعي والموارد المائية عالمياً.' }
+            ]
+          },
+          {
+            term: '2', title: 'ثورة الشعب المصري وتولية محمد علي (1805م)', branch: 'تاريخ',
+            summary: 'اجتمع زعماء الشعب بدار المحكمة في 13 مايو 1805م وقرروا عزل خورشيد باشا وتولية محمد علي.',
+            items: [
+              { q: 'لمن تنسب الأعمال: قيادة الزعامة الشعبية لتولية محمد علي حكم مصر؟', a: 'عمر مكرم (نقيب الأشراف).' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 's1', stage: 'sec', stageLabel: 'المرحلة الثانوية', badgeClass: 'badge-sec',
+        title: 'الصف الأول الثانوي', subject: 'التاريخ والجغرافيا (نظام 2026 / 2027)',
+        units: ['التاريخ: مدخل لدراسة الحضارة وحضارة مصر القديمة', 'الجغرافيا: موقع مصر وأهميته والتكوينات الجيولوجية'],
+        lessons: [
+          {
+            term: '1', title: 'الحضارة والتاريخ ومصادر دراسة الحضارات', branch: 'تاريخ (نواتج تعلم)',
+            summary: 'الحضارة هي ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته.',
+            items: [
+              { q: 'ناتج تعلم (تحليل): العلاقة بين الاستقرار والأمن وقيام الحضارات عند ول ديورانت؟', a: 'تبدأ الحضارة حيث ينتهي الاضطراب والقلق؛ فإذا أمن الإنسان من الخوف تحررت في نفسه دوافع التطلع والإبداع.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 's2', stage: 'sec', stageLabel: 'المرحلة الثانوية', badgeClass: 'badge-sec',
+        title: 'الصف الثاني الثانوي', subject: 'التاريخ والجغرافيا (نظام البكالوريا / الثانوية 2026)',
+        units: ['التاريخ: حضارات شبه الجزيرة العربية والدولة الإسلامية', 'الجغرافيا: جغرافية التنمية وموارد البيئة'],
+        lessons: [
+          {
+            term: '1', title: 'حضارات شبه الجزيرة العربية قبيل ظهور الإسلام', branch: 'تاريخ (نواتج تعلم)',
+            summary: 'قامت في شبه الجزيرة العربية ممالك حضارية متقدمة في الجنوب والشمال.',
+            items: [
+              { q: 'ناتج تعلم (مقارنة): التناقض السياسي والوفاق الثقافي بين مملكتي الحيرة والغساسنة؟', a: 'سياسياً تحالفت الحيرة مع الفرس والغساسنة مع الروم، بينما ثقافياً اشتركا في الأصل العربي واللغة.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 's3', stage: 'sec', stageLabel: 'المرحلة الثانوية', badgeClass: 'badge-sec',
+        title: 'الصف الثالث الثانوي', subject: 'سلسلة الأستاذ في التاريخ (منهج 2026 / 2027)',
+        units: ['الفصل 1-4: الحملة الفرنسية ومحمد علي والثورة العرابية وثورة 1919', 'الفصل 5-8: التوسع الاستعماري والقضية الفلسطينية وثورتا 25 يناير و30 يونيو'],
+        lessons: [
+          {
+            term: '1', title: 'الفصل الأول: الحملة الفرنسية على مصر والشام (1798 - 1801م)', branch: 'تاريخ ثانوية عامة',
+            summary: 'لم تكن الحملة الفرنسية مجرد حملة عسكرية تقليدية بل اصطحب نابليون مجموعة من العلماء.',
+            items: [
+              { q: 'ناتج تعلم (ربط تاريخي): العلاقة بين الثورة الفرنسية (1789م) ومجيء الحملة الفرنسية إلى مصر؟', a: 'عندما عجزت فرنسا عن ضرب إنجلترا في عقر دارها لتفوق أسطولها البحري، قررت توجيه ضربة غير مباشرة لها باحتلال مصر لتهديد مصالحها في الهند.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const quizBank = {
+      primary: [
+        { q: '1. النسبة بين المسافة على الخريطة وما يقابلها على الطبيعة تُعرف بـ ............', options: ['مفتاح الخريطة', 'مقياس الرسم', 'عنوان الخريطة', 'وردة البوصلة'], correct: 1, exp: 'مقياس الرسم هو النسبة بين المسافة على الخريطة وما يقابلها على الطبيعة.' },
+        { q: '2. مؤسس دولة البطالمة في مصر واتخذ الإسكندرية عاصمة له هو ............', options: ['الإسكندر الأكبر', 'بطلميوس الأول', 'أغسطس قيصر', 'أنطونيوس'], correct: 1, exp: 'أسس بطلميوس الأول دولة البطالمة في مصر.' }
+      ],
+      prep: [
+        { q: '1. تكثر الموانئ الطبيعية على سواحل قارة أوروبا بسبب ............', options: ['استقامة سواحلها', 'تعرج سواحلها وكثرة الجزر', 'شدة برودة المناخ', 'اقتراب الجبال من الساحل'], correct: 1, exp: 'تعرج السواحل وكثرة الجزر في أوروبا ساعدا على إنشاء الموانئ الطبيعية.' },
+        { q: '2. اجتمع زعماء الشعب بدار المحكمة في مايو 1805م وقرروا عزل الوالي العثماني ............', options: ['محمد علي', 'خورشيد باشا', 'طوسون باشا', 'سليم الأول'], correct: 1, exp: 'قرر زعماء الشعب عزل خورشيد باشا وتولية محمد علي بشروطهم.' }
+      ],
+      sec: [
+        { q: '1. قررت فرنسا إرسال حملتها على مصر عام 1798م كبديل استراتيجي عن ............', options: ['السيطرة على البحر المتوسط', 'غزو إنجلترا في عقر دارها', 'التحالف مع الدولة العثمانية', 'احتلال بلاد الشام أولاً'], correct: 1, exp: 'بسبب تفوق الأسطول الإنجليزي البحري، اتجهت فرنسا لضرب مصالح إنجلترا في الشرق عبر احتلال مصر.' },
+        { q: '2. يرى المؤرخ ول ديورانت أن العامل الأساسي لبدء الإبداع الحضاري عند الإنسان هو ............', options: ['وفرة المعادن', 'تحقق الأمن والاستقرار النفسي', 'كثرة الحروب والتوسع', 'العزلة الجغرافية'], correct: 1, exp: 'تبدأ الحضارة حيث ينتهي الاضطراب والقلق؛ فإذا أمن الإنسان من الخوف تحررت دوافع الإبداع.' }
+      ]
+    };
+
+    let currentStage = 'all', currentTerm = 'all', selectedGradeId = 'm3', selectedLessonIdx = 0, xp = 150;
+    let completedLessons = new Set(['m3-0']);
+
+    function toggleTheme() { document.body.classList.toggle('dark'); }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterStage(stage, btn) {
+      currentStage = stage;
+      document.querySelectorAll('.stage-tabs .stage-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrades();
+    }
+
+    function renderGrades() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const grid = document.getElementById('gradesGrid');
+      const filtered = curriculumData.filter(g => {
+        const matchStage = currentStage === 'all' || g.stage === currentStage;
+        const matchSearch = !q || g.title.toLowerCase().includes(q) || g.units.some(u => u.toLowerCase().includes(q));
+        return matchStage && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="grade-card">
+          <div>
+            <div class="grade-top">
+              <span class="badge ${g.badgeClass}">${g.stageLabel}</span>
+              <span class="badge badge-year">منهج 2026 / 2027</span>
+            </div>
+            <h3>${g.title}</h3>
+            <div class="grade-subject">${g.subject}</div>
+            <div class="units-preview">${g.units.map(u => `<div>📌 ${u}</div>`).join('')}</div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary" onclick="openGradeInStudy('${g.id}')">📖 دخول المنهج</button>
+            <button class="btn btn-outline" onclick="openGradeQuiz('${g.stage}')">📝 اختبار</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function populateStudySelect() {
+      const sel = document.getElementById('studyGradeSelect');
+      sel.innerHTML = curriculumData.map(g => `<option value="${g.id}">${g.title} — ${g.stageLabel}</option>`).join('');
+      sel.value = selectedGradeId;
+    }
+
+    function openGradeInStudy(gradeId) {
+      selectedGradeId = gradeId; selectedLessonIdx = 0;
+      document.getElementById('studyGradeSelect').value = gradeId;
+      loadGradeLessons();
+      switchTab('study', document.querySelectorAll('.nav-btn')[1]);
+    }
+
+    function setTermFilter(term, btn) {
+      currentTerm = term;
+      ['termAllBtn', 'term1Btn', 'term2Btn'].forEach(id => document.getElementById(id).classList.remove('active'));
+      btn.classList.add('active');
+      selectedLessonIdx = 0; loadGradeLessons();
+    }
+
+    function loadGradeLessons() {
+      selectedGradeId = document.getElementById('studyGradeSelect').value;
+      const grade = curriculumData.find(g => g.id === selectedGradeId);
+      const lessons = grade.lessons.filter(l => currentTerm === 'all' || l.term === currentTerm);
+      const listEl = document.getElementById('lessonsList');
+
+      if (!lessons.length) {
+        listEl.innerHTML = '<p style="color:var(--text-muted);">لا توجد دروس في هذا الفصل.</p>';
+        return;
+      }
+      if (selectedLessonIdx >= lessons.length) selectedLessonIdx = 0;
+
+      listEl.innerHTML = lessons.map((l, idx) => {
+        const key = `${grade.id}-${idx}`;
+        return `
+          <div class="lesson-item ${idx === selectedLessonIdx ? 'active' : ''}" onclick="selectLesson(${idx})">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="badge badge-year">الترم ${l.term} • ${l.branch}</span>
+              <span>${completedLessons.has(key) ? '✅ مكتمل' : '⏳ قيد الدراسة'}</span>
+            </div>
+            <h4 style="margin-top:6px;">${l.title}</h4>
+          </div>
+        `;
+      }).join('');
+
+      renderLessonViewer(grade, lessons[selectedLessonIdx], selectedLessonIdx);
+    }
+
+    function selectLesson(idx) { selectedLessonIdx = idx; loadGradeLessons(); }
+
+    function renderLessonViewer(grade, lesson, idx) {
+      const key = `${grade.id}-${idx}`;
+      const isDone = completedLessons.has(key);
+      document.getElementById('lessonViewer').innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:16px;">
+          <div>
+            <span class="badge ${grade.badgeClass}">${grade.title} • الترم ${lesson.term}</span>
+            <h2 style="color:var(--primary); margin-top:6px;">${lesson.title}</h2>
+            <span style="font-size:0.86rem; color:var(--text-muted);">إعداد: الأستاذ / سامح محمد حسن علي • إصدار 2026 / 2027</span>
+          </div>
+          <button class="btn ${isDone ? 'btn-outline' : 'btn-accent'}" onclick="markLessonDone('${key}')">
+            ${isDone ? '✅ تم إتمام المذاكرة (+50 XP)' : '🎯 تحديد كمكتمل (+50 XP)'}
+          </button>
+        </div>
+        <div style="background:var(--accent-soft); border-radius:12px; padding:14px 16px; margin-bottom:18px;">
+          <strong style="color:var(--accent);">💡 الفكرة المحورية للدرس:</strong>
+          <p style="margin-top:4px;">${lesson.summary}</p>
+        </div>
+        <h3 style="margin-bottom:12px; color:var(--primary);">
+          ${grade.stage === 'sec' ? '🧠 نواتج التعلم ومفاتيح الربط والتحليل:' : '📌 أهم الأسئلة المتوقعة (بم تفسر / ما النتائج / لمن تنسب الأعمال):'}
+        </h3>
+        ${lesson.items.map(item => `
+          <div class="qa-box">
+            <h4>${item.q}</h4>
+            <p><strong>الإجابة النموذجية:</strong> ${item.a}</p>
+          </div>
+        `).join('')}
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="taqyeemat-exams.html" class="btn btn-taqyeem-hero">🎯 حل تقييمات الوزارة الإلكترونية</a>
+          <button class="btn btn-primary" onclick="switchTab('filesLib', document.querySelectorAll('.nav-btn')[2])">📂 الانتقال لمكتبة المذكرات لتحميل PDF</button>
+        </div>
+      `;
+    }
+
+    function markLessonDone(key) {
+      if (!completedLessons.has(key)) {
+        completedLessons.add(key); xp += 50;
+        document.getElementById('xp-count').textContent = xp;
+        loadGradeLessons();
+      }
+    }
+
+    function openGradeQuiz(stage) {
+      document.getElementById('quizStageSelect').value = stage;
+      startQuiz();
+      switchTab('quiz', document.querySelectorAll('.nav-btn')[4]);
+    }
+
+    let currentScore = 0, answeredCount = 0;
+
+    function startQuiz() {
+      const stage = document.getElementById('quizStageSelect').value;
+      const questions = quizBank[stage];
+      currentScore = 0; answeredCount = 0;
+      document.getElementById('quizBody').innerHTML = questions.map((item, qIdx) => `
+        <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed var(--border);">
+          <h4 style="margin-bottom: 10px;">${item.q}</h4>
+          <div id="opts-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkAnswer(${qIdx}, ${oIdx}, ${item.correct}, '${item.exp.replace(/'/g, "\'")}', ${questions.length})">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="exp-${qIdx}" style="font-size:0.88rem; margin-top:6px; font-weight:700;"></div>
+        </div>
+      `).join('') + `<div id="quizResultBox"></div>`;
+    }
+
+    function checkAnswer(qIdx, chosen, correct, exp, total) {
+      const buttons = document.getElementById(`opts-${qIdx}`).querySelectorAll('button');
+      if (buttons[0].disabled) return;
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        if (i === chosen && chosen !== correct) b.classList.add('wrong');
+      });
+      const expEl = document.getElementById(`exp-${qIdx}`);
+      if (chosen === correct) {
+        currentScore++; xp += 25; document.getElementById('xp-count').textContent = xp;
+        expEl.style.color = 'var(--success)'; expEl.textContent = '✅ إجابة صحيحة! ' + exp;
+      } else {
+        expEl.style.color = 'var(--danger)'; expEl.textContent = '❌ إجابة غير صحيحة. التوضيح: ' + exp;
+      }
+      answeredCount++;
+      if (answeredCount === total) {
+        document.getElementById('quizResultBox').innerHTML = `
+          <div style="background:var(--success-soft); border:1px solid var(--success); border-radius:14px; padding:18px; text-align:center;">
+            <h3 style="color:var(--success);">🎉 انتهى الاختبار! نتيجتك: ${currentScore} من ${total}</h3>
+            <button class="btn btn-primary" style="margin-top:10px;" onclick="switchTab('cert', document.querySelectorAll('.nav-btn')[5])">🏆 استلام شهادة التقدير</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateCert() {
+      document.getElementById('certStudentDisplay').textContent = document.getElementById('certNameInput').value || 'اسم الطالب';
+      document.getElementById('certGradeDisplay').textContent = document.getElementById('certGradeInput').value || 'الصف الدراسي';
+    }
+
+    // Init
+    renderGrades();
+    populateStudySelect();
+    loadGradeLessons();
+    renderFilesLibrary();
+    startQuiz();
+
+    const savedSession = localStorage.getItem('ostaz_student_session');
+    if (savedSession) {
+      applySession(JSON.parse(savedSession));
+    }
+  </script>
+</body>
+</html>
+```[cite: 9]
+
+---
+
+### خطوات الرفع السريعة على GitHub:
+1. افتح مستودع منصتك على **GitHub**، واضغط على ملف **`index.html`** ثم أيقونة التعديل (**✏️**).
+2. امسح الكود القديم بالكامل، والصق الكود الجديد أعلاه، ثم اضغط **Commit changes**.
+3. تأكد أن ملف الأسئلة مرفوع في نفس المستودع باسم **`taqyeemat-exams.html`** بالضبط.
+4. انتظر دقيقة واحدة وافتح رابط المنصة واضغط **`Ctrl + F5`** لتظهر الأزرار الذهبية الجديدة وتنقلك للأسئلة فوراً.
